@@ -1,0 +1,50 @@
+# VN30 tickers - manually maintainable list
+# Update this file when VN30 composition changes (HOSE rebalances periodically)
+# Source: HOSE / official VN30 index composition
+tickers:
+  - ACB
+  - BCM
+  - BID
+  - BVH
+  - CTG
+  - FPT
+  - GAS
+  - GVR
+  - HDB
+  - HPG
+  - MBB
+  - MSN
+  - MWG
+  - PLX
+  - POW
+  - SAB
+  - SHB
+  - SSB
+  - SSI
+  - STB
+  - TCB
+  - TPB
+  - VCB
+  - VHM
+  - VIB
+  - VIC
+  - VJC
+  - VNM
+  - VPB
+  - VRE
+
+# Benchmark index ticker
+benchmark: VN30
+
+# For initial MVP, you can subset to a smaller list for speed
+mvp_subset:
+  - FPT
+  - HPG
+  - VCB
+  - VNM
+  - MWG
+  - VHM
+  - TCB
+  - MBB
+  - VPB
+  - MSN

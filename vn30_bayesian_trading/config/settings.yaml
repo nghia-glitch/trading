@@ -1,0 +1,89 @@
+# Project-wide settings
+
+data:
+  start_date: "2018-01-01"
+  end_date: null            # null = use latest available
+  source: "vnstock"         # one of: vnstock, csv
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  cache: true
+
+features:
+  return_windows: [1, 5, 20, 60]
+  vol_window: 20
+  ma_windows: [20, 50, 200]
+  volume_window: 20
+
+bayesian:
+  horizon_days: 5           # predict P(up) over next N trading days
+  prior_window: 252         # rolling window for stock-specific prior
+  min_history: 250          # minimum observations before model is usable
+  laplace_smoothing: 1.0    # additive smoothing for likelihoods
+
+signals:
+  # Thresholds used by build_signals(). Keep in sync with decision filters.
+  vol_threshold: 0.40       # "low vol" = annualised rolling vol below this
+  volume_ratio_thresh: 1.2  # "high volume" = volume / 20d avg above this
+  bench_ma_window: 200      # MA window for benchmark uptrend flag (regime + signal)
+
+decision:
+  buy_threshold: 0.60
+  hold_lower: 0.50
+  hold_upper: 0.60
+  max_vol_annualised: 0.60  # avoid stocks with annualised vol above this
+  min_avg_volume: 100000    # liquidity filter (shares/day, 20d avg)
+
+backtest:
+  train_years: 3            # initial training window
+  rebalance_days: 20        # rebalance every N trading days (was 5; monthly cuts ~75% of trades)
+  min_holding_days: 15      # don't exit a position before this many calendar days unless signal fails
+  position_replacement_min_edge: 0.05  # new pick must beat current position by ≥5pp posterior to justify swap
+  transaction_cost_bps: 25  # 0.25% round-trip per leg (HOSE ~0.15-0.35%)
+  slippage_bps: 10
+  max_positions: 5
+  max_weight_per_stock: 0.25
+  hose_daily_limit: 0.07    # HOSE +/-7% daily price limit
+  initial_capital: 1000000000  # 1B VND
+
+regime:
+  # Market-regime exposure rule. Uses the benchmark uptrend flag attached by
+  # add_benchmark_trend (price above its MA window). Disabled by default so
+  # existing behaviour is preserved.
+  enabled: true
+  bull_threshold: 0.55         # lower bar when market is trending up
+  bull_ranking: true           # hold top K even if posterior is moderate
+  bull_max_positions: 5
+  bull_max_exposure: 1.00      # up to 100% invested in uptrend
+  bear_threshold: 0.65         # stricter bar when market is weak
+  bear_ranking: false
+  bear_max_positions: 3
+  bear_max_exposure: 0.40      # cap at 40% invested in downtrend
+
+risk:
+  use_stop_loss: false      # Vietnam daily limits make stop-loss unreliable
+  stop_loss_pct: 0.08
+  allow_short: false
+  allow_leverage: false
+
+technical_signals:
+  # Optional RSI / MACD / Bollinger Bands / Support-Resistance signal groups,
+  # treated by the Bayesian classifier as additional binary evidence. Disabled
+  # by default so baseline_v1 (the 7 baseline signals) stays the reference model.
+  # Enable individually via experiments.py to measure each group's contribution.
+  enabled: false
+  use_rsi: true
+  use_macd: true
+  use_bollinger: true
+  use_support_resistance: true
+
+benchmark:
+  # type: "equal_weight_loaded"  -> equal-weight buy-and-hold of the loaded tickers
+  #       "official_index"       -> read prices from `official_file` (date,close)
+  # If `official_index` is selected but the file is missing or malformed,
+  # we fall back to equal_weight_loaded and log a warning.
+  type: "equal_weight_loaded"
+  official_file: "data/raw/VN30_INDEX.csv"
+
+output:
+  reports_dir: "outputs/reports"
+  charts_dir: "outputs/charts"

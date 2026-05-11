@@ -1,0 +1,53 @@
+{
+  "strategy": {
+    "total_return": 7.433814038184007,
+    "annualised_return": 0.13167430150669368,
+    "volatility": 0.19184848351393247,
+    "sharpe": 0.6863452819377183,
+    "max_drawdown": -0.33310435093970014,
+    "win_rate": 0.5424929178470255,
+    "turnover": 42.05,
+    "total_cost_paid": 1213247962.9686515,
+    "avg_position_return": 0.01914442255300989,
+    "avg_gross_exposure": 0.6828703703703703,
+    "n_positions": 706
+  },
+  "benchmark": {
+    "type": "official_index",
+    "label": "Official VN30 / VN-Index",
+    "is_official": true,
+    "warning": null,
+    "total_return": 3.6229244418620237,
+    "annualised_return": 0.1133514254236827,
+    "volatility": 0.1918346079994468,
+    "sharpe": 0.590881002159994,
+    "max_drawdown": -0.481387134026221
+  },
+  "comparison": {
+    "excess_total_return": 3.8886644030348467,
+    "excess_annualised_return": 0.048696287488818824,
+    "excess_sharpe": 0.09546427977772431,
+    "drawdown_difference": 0.14828278308652088,
+    "max_relative_drawdown_vs_benchmark": -0.4611012161364525
+  },
+  "total_return": 7.433814038184007,
+  "annualised_return": 0.13167430150669368,
+  "volatility": 0.19184848351393247,
+  "sharpe": 0.6863452819377183,
+  "max_drawdown": -0.33310435093970014,
+  "n_positions": 706,
+  "win_rate": 0.5424929178470255,
+  "turnover": 42.05,
+  "avg_position_return": 0.01914442255300989,
+  "total_cost_paid": 1213247962.9686515,
+  "avg_gross_exposure": 0.6828703703703703,
+  "benchmark_total_return": 3.6229244418620237,
+  "benchmark_annualised_return": 0.1133514254236827,
+  "benchmark_volatility": 0.1918346079994468,
+  "benchmark_sharpe": 0.590881002159994,
+  "benchmark_max_drawdown": -0.481387134026221,
+  "excess_return": 3.8886644030348467,
+  "excess_annualised_return": 0.048696287488818824,
+  "drawdown_gap": 0.14828278308652088,
+  "max_relative_drawdown_vs_benchmark": -0.4611012161364525
+}
